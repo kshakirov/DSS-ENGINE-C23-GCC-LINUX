@@ -6,11 +6,15 @@
 
 #define  CHUNK_SIZE 512
 
+#define MIN_CHUNK_SIZE ((size_t)128 * 1024)
+#define AVG_CHUNK_SIZE ((size_t)512 * 1024)
+#define MAX_CHUNK_SIZE ((size_t)2 * 1024 * 1024)
+
 
 static size_t get_block_count(size_t content_size){
-  size_t block_count =  content_size / CHUNK_SIZE;
+  size_t block_count =  content_size / MAX_CHUNK_SIZE;
 
-  if (content_size % CHUNK_SIZE != 0)
+  if (content_size % MAX_CHUNK_SIZE != 0)
     block_count++;
   return block_count;
 }  
