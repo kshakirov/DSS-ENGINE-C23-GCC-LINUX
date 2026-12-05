@@ -112,11 +112,65 @@ uint64_t rabin_window_slide( const uint8_t* content, int content_length){
 }
 
 
+uint64_t rabin_window_slide_with_table( const uint8_t* content, int content_length, const uint64_t* remainders_table){
+  //uint64_t ours = RABIN_POLY;
+  unsigned _BitInt(386) initial_window_polynomial = 0;
+  for(size_t i = 0; i < RABIN_WINDOW_SIZE; i++){
+    initial_window_polynomial =
+      (initial_window_polynomial << 8) | content[i];
+  }
+  uint64_t remainder = big_polinom_division(initial_window_polynomial);
+  for (int i=0;i < content_length - RABIN_WINDOW_SIZE ; i++){
+    uint8_t min_byte = content[i + RABIN_WINDOW_SIZE];
+    uint8_t max_byte = content[i];
+    //    uint64_t   max_byte_share = big_polinom_division((unsigned _BitInt(386)) max_byte << 376);
+    uint64_t   max_byte_share = remainders_table[max_byte];
+    remainder ^= max_byte_share;
+
+    remainder = poly_division_remainder(remainder << 8 ^ min_byte); 
+    
+  }
+
+  return remainder;
+}
+
+
 void create_remainders_table(uint64_t* remainders_array){
 
     for (int i =0; i< 256;i++){
       remainders_array[i] = big_polinom_division((unsigned _BitInt(386)) i << 376);
     }
+}
+
+
+void test_rabin_window_slide_with_table(const uint8_t* content,
+                                        int content_length,
+                                        const uint64_t* remainders_table){
+  unsigned _BitInt(386) window_polynomial = 0;
+  for(size_t i = 0; i < RABIN_WINDOW_SIZE; i++){
+    window_polynomial = (window_polynomial << 8) | content[i];
+  }
+
+  uint64_t rolling_remainder = big_polinom_division(window_polynomial);
+
+  for(int i = 0; i < content_length - RABIN_WINDOW_SIZE; i++){
+    uint8_t old_byte = content[i];
+    uint8_t new_byte = content[i + RABIN_WINDOW_SIZE];
+
+    rolling_remainder ^= remainders_table[old_byte];
+    rolling_remainder =
+      poly_division_remainder((rolling_remainder << 8) ^ new_byte);
+
+    window_polynomial = 0;
+    for(size_t j = 0; j < RABIN_WINDOW_SIZE; j++){
+      window_polynomial =
+        (window_polynomial << 8) | content[i + 1 + j];
+    }
+
+    uint64_t full_recalculation =
+      big_polinom_division(window_polynomial);
+    assert(rolling_remainder == full_recalculation);
+  }
 }
 
 
@@ -187,8 +241,12 @@ int main(void){
   uint64_t remainders_array[256];
   create_remainders_table(remainders_array);
   for(int i =0; i< 256;i++){
-    printf("[%d]=%lu\n", i, remainders_array[i]);
+    //printf("[%d]=%lu\n", i, remainders_array[i]);
   }
 
-
+  uint64_t window_result_table =  rabin_window_slide_with_table(test_data, RABIN_TEST_DATA_SIZE, remainders_array);
+  printf("window result is %lu\n", (uint64_t) window_result_table);
+  assert(window_result == window_result_table);
+  test_rabin_window_slide_with_table(test_data, RABIN_TEST_DATA_SIZE,
+                                     remainders_array);
 }
