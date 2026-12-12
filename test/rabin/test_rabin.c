@@ -149,4 +149,42 @@ int main(void){
   assert(window_result == window_result_table);
   test_rabin_window_slide_with_table(test_data, RABIN_TEST_DATA_SIZE,
                                      remainders_array);
+
+  init_remainders_table();
+  const char* path = "test/rabin/cdc_mixed_fixture.bin";
+  FILE* file = fopen(path, "rb");
+  if(!file){
+    perror(path) ;
+    exit(1);
+  };
+  
+
+  fseek(file, 0, SEEK_END);
+  size_t size = ftell(file);
+  rewind(file);
+  char* read_test_data = malloc(size);
+  if(!read_test_data){
+    fclose(file);
+    exit(1);
+  }
+  size_t read_bytes = fread(read_test_data, 1, size, file);
+  if(ferror(file)){
+    printf("error\n");
+  }else if(read_bytes != size){
+    printf("not all bytes are readd\n");
+    exit(1);
+  }
+  size_t offset =0;
+  size_t remaining = 0;
+  while (offset <  size){
+    remaining = size - offset;
+    size_t r = rabin_chunk_size(read_test_data, offset, remaining);
+    printf("r is %lu, size is %lu read_bytes = %lu \n", r, size, read_bytes);
+    if (r < size){
+      
+    }
+    offset += r;
+  }
+  free(read_test_data);
+  fclose(file);
 }

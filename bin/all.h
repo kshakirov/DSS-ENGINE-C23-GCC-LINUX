@@ -1,8 +1,13 @@
+#pragma once
 #include <stdio.h>
 #include <stdlib.h>
 #include "../lib/storage/storage.h"
 
 #define TASK_QUEUE_CAPACITY 100
+#define MIN_CHUNK_SIZE ((size_t)128 * 1024)
+#define AVG_CHUNK_SIZE ((size_t)512 * 1024)
+#define MAX_CHUNK_SIZE ((size_t)2 * 1024 * 1024)
+
 
 typedef  enum{
   CMD_PUT,

@@ -1,3 +1,4 @@
+#include "../../bin/all.h"
 #include <stdio.h>
 #include <stdint.h>
 #include <assert.h>
@@ -6,7 +7,7 @@
 #define RABIN_TEST_DATA_SIZE 64
 
 
-
+static uint64_t remainders_table[256];
 
 
 uint64_t poly_division_remainder(uint64_t a){
@@ -75,7 +76,13 @@ void create_remainders_table(uint64_t* remainders_array){
     }
 }
 
+void init_remainders_table(){
 
+  for (int i =0; i< 256;i++){
+    remainders_table[i] = big_polinom_division((unsigned _BitInt(386)) i << 376);
+  }
+}
+				     
 
 uint64_t rabin_window_slide( const uint8_t* content, int content_length){
   //uint64_t ours = RABIN_POLY;
@@ -126,3 +133,34 @@ uint64_t rabin_window_slide_with_table( const uint8_t* content, int content_leng
 }
 
 
+size_t rabin_chunk_size(const char* content, const size_t offset, const size_t remaining ){
+ 
+  unsigned _BitInt(386) initial_window_polynomial = 0;
+  for(size_t i = 0; i < RABIN_WINDOW_SIZE; i++){
+    initial_window_polynomial =
+      (initial_window_polynomial << 8) | content[i];
+  }
+  uint64_t remainder = big_polinom_division(initial_window_polynomial);
+  
+  for (int i=0;i < remaining - RABIN_WINDOW_SIZE ; i++){
+    uint8_t min_byte = content[offset + i + RABIN_WINDOW_SIZE];
+    uint8_t max_byte = content[offset + i];
+    //    uint64_t   max_byte_share = big_polinom_division((unsigned _BitInt(386)) max_byte << 376);
+    uint64_t   max_byte_share = remainders_table[max_byte];
+    remainder ^= max_byte_share;
+    remainder = poly_division_remainder(remainder << 8 ^ min_byte); 
+    if(i >= MIN_CHUNK_SIZE && i < MAX_CHUNK_SIZE){
+      if((remainder & ((1ULL << 19) - 1)) == 0){
+	return (size_t) i;
+      }
+    }else if(i >= MAX_CHUNK_SIZE){
+      return MAX_CHUNK_SIZE;
+    }
+
+    
+  }
+
+  return remaining;
+}
+
+  
