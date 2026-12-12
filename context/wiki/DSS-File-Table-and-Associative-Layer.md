@@ -1,3 +1,7 @@
+> **Historical design snapshot.** Some sequencing instructions and proposed
+> structures below have been superseded. Current facts: [[Storage Model|Storage-Model]]
+> and [[Architecture]].
+
 # DSS Storage: File Table, Block Mapping, and Associative Layer
 
 ## Status

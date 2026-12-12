@@ -1,21 +1,24 @@
-# Инженерные решения и ADR
+[[English|Engineering-Decisions]] | [[Русский|Engineering-Decisions-RU]]
 
-**Русский** · [[English|Engineering-Decisions-EN]] · [[Главная|Home]]
+# Engineering Decisions
 
-ADR фиксируют контекст, решение, последствия и текущий статус инженерного выбора. Они не заменяют системное описание архитектуры.
+ADR фиксируют принятые решения, исходные основания и ограничения. Сам статус
+ADR не доказывает, что механизм интегрирован в текущий baseline.
 
-## Реестр
+Реестр решений в репозитории: [doc/adr/README.md](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/README.md).
 
-| ADR | Решение | Статус Wiki |
-|---|---|---|
-| 0001 | Управление контекстом и yield | Требует уточнения: корутины отделены от пошаговых storage-задач |
-| 0002 | Lifecycle и `__attribute__((cleanup))` | Принято как направление; полная интеграция не завершена |
-| 0003 | Параллельные массивы индекса storage | Принято для текущего экспериментального storage |
-| 0004 | Ассоциативная адресация | Принято как семантическое направление |
-| Proposal | Hybrid cooperative execution | Предложено; требует проверки событийным циклом |
+- [ADR 0001 — Управление контекстом и yield](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0001-context-management-and-yield.md): исходное решение о stackful-корутинах; текущие storage-задачи используют явные шаги.
+- [ADR 0002 — Lifecycle через GCC cleanup](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0002-lifecycle-management-raii.md): принятое направление; не интегрировано.
+- [ADR 0003 — Плоские параллельные массивы](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0003-storage-flat-parallel-arrays-and-encapsulation.md): реализовано как ограниченный прототип в памяти.
+- [ADR 0004 — Ассоциативная адресация](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0004-associative-filesystem-addressing.md): семантическое направление принято; слой запросов не реализован.
 
-## Правило актуальности
+[[Hybrid Cooperative Execution|DSS-Hybrid-Cooperative-Execution-ADR]] остаётся
+исследовательским предложением. Ему не присвоен номер ADR, и оно не включено в
+реестр принятых решений.
 
-Если эксперимент меняет исходные предпосылки ADR, решение не переписывается задним числом. Оно получает статус `Superseded` или дополняется новым ADR.
+[[Architecture|Architecture-RU]] · [[Research|Research-RU]]
 
-Существующая нумерация требует технического исправления: файл storage ADR назван как `0002`, хотя внутри документа имеет номер `0003`.
+## Двуязычная документация
+
+Актуальные страницы Wiki поддерживаются парами English/Russian. Исторические
+документы сохраняют исходный язык и адрес; их статус отмечается явно.

@@ -3,6 +3,12 @@
 * Status: Accepted
 * Date: 2026-08-22
 
+> **Implementation note (2026-12-12):** flat in-memory arrays and internal
+> linkage are present. Capacity is fixed, lookup is linear, block length is not
+> stored, and hash matches are not confirmed with length plus byte comparison.
+> The single-threaded assumption holds; current storage tasks yield through
+> explicit dispatcher steps rather than coroutine context switches.
+
 ## Context
 Для работы алгоритма дедупликации необходимо сопоставлять хэши блоков с их адресами в памяти. На данном этапе ключевым требованием является максимальная локальность данных в кэше процессора (Cache Locality) и отсутствие прыжков по указателям (Pointer Chasing). Так как в C отсутствует встроенная хэш-таблица, а архитектура системы является однопоточной (кооперативная многозадачность на корутинах), необходимо выбрать структуру данных для хранения индекса.
 

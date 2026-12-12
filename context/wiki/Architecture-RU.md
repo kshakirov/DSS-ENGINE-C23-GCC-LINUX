@@ -1,36 +1,42 @@
-# Архитектура DSS Engine
+[[English|Architecture]] | [[Русский|Architecture-RU]]
 
-**Русский** · [[English|Architecture-EN]] · [[Главная|Home]]
+# Architecture
 
-## Слои
+Текущее устройство системы на baseline `d31b2a0`. Принятые решения и их
+статусы собраны в [[Engineering Decisions|Engineering-Decisions-RU]], гипотезы
+и незавершённые механизмы — в [[Research|Research-RU]].
 
 ```text
-Associative addressing
-        ↓
-File identity and metadata
-        ↓
-Ordered block references
-        ↓
-Content-addressed block storage
-        ↓
-Physical bytes
+Facade
+  |
+  v
+Dispatcher / явное состояние Task
+  |                       |
+  v                       v
+File Table             Block Storage
+ordered HashIndex[]    XXH64 -> address
 ```
 
-## Существующие материалы
+- [[Storage Model|Storage-Model-RU]] — метаданные файла, ссылки на блоки, физические блоки и дедупликация.
+- [[Execution Model|Execution-Model-RU]] — явные шаги задач и кооперативный диспетчер.
+- [[Associative Addressing|Associative-Addressing-RU]] — принятая семантика обнаружения объектов, но не реализованный слой.
 
-- [[Storage Engine|storage-architecture]] — инкапсуляция block storage и параллельные массивы.
-- [[Associative Filesystem|Associative-Filesystem]] — адресация через свойства и запросы.
-- [[File Table and Block Mapping|DSS-File-Table-and-Associative-Layer]] — отношение файла, индексов блоков и физического storage.
-- [[Hybrid Cooperative Execution|DSS-Hybrid-Cooperative-Execution-ADR]] — разделение пошаговых storage-задач и будущих I/O-корутин.
+Rabin CDC проверен как отдельный компонент, но ещё не встроен: [[Rabin CDC|Rabin-CDC-RU]].
 
-## Текущее состояние
+## Текущая граница
 
-**Реализовано:** вертикаль PUT/GET, пошаговое выполнение по одному блоку, восстановление бинарного содержимого и проверка через `memcmp`.
+`file_table` и `storage` не вызывают друг друга. PUT и GET координирует
+диспетчер. Файл хранит упорядоченные логические индексы блоков, а не физические
+адреса.
 
-**Эксперимент:** Content-Defined Chunking на основе Rabin fingerprint.
+Текущий PUT/GET всё ещё копирует фиксированные блоки по 512 байт. Baseline
+находится в переходном состоянии: начальная ёмкость массива индексов уже
+оценивается через будущий максимальный CDC-чанк, но динамический рост не
+реализован. До решения [#9](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/issues/9)
+многоблочный PUT нельзя описывать как безопасный по памяти.
 
-**Проектируется:** событийный цикл, неблокирующий внешний транспорт, корутины ожидания I/O, backpressure и политика конкурентного доступа к одному файлу.
+## Исторические материалы
 
-## Архитектурный инвариант
-
-`file_table` и `storage` не вызывают друг друга напрямую. Координация проходит через состояние задачи и диспетчер. Файл хранит логический порядок ссылок на блоки, но не физические адреса памяти.
+- [[Исходный набросок storage|storage-architecture]]
+- [[File table и associative layer: снимок проектирования|DSS-File-Table-and-Associative-Layer]]
+- [[Ассоциативная файловая система: исходный текст решения|Associative-Filesystem]]

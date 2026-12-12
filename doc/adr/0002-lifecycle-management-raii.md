@@ -4,6 +4,10 @@
 * **Статус:** Принято
 * **Автор:** kshakirov
 
+> **Implementation note (2026-12-12):** the current dispatcher does not yet use
+> `__attribute__((cleanup))` for task or coroutine lifecycle management. This
+> ADR is an accepted direction, not a description of completed integration.
+
 ## Контекст
 В кооперативном рантайме корутины динамически завершают свою работу внутри бесконечного цикла планировщика. Ручное освобождение дескрипторов задач, памяти стеков (`munmap`) и буферов данных чревато утечками памяти при усложнении логики обработки ошибок и нарушает детерминизм системы хранения.
 

@@ -1,4 +1,7 @@
-# ADR: Hybrid Cooperative Execution — External Input and Storage Tasks
+> **Research proposal, not an accepted ADR and not an implemented mechanism.**
+> Current execution: [[Execution Model|Execution-Model]].
+
+# Hybrid Cooperative Execution — External Input and Storage Tasks
 
 **Project:** DSS-ENGINE-C23-GCC-LINUX  
 **Date:** 2026-10-31  

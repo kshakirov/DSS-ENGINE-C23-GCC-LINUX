@@ -4,6 +4,11 @@
 * **Статус:** Принято
 * **Автор:** kshakirov
 
+> **Implementation note (2026-12-12):** this ADR records the original
+> stackful-coroutine decision. The current PUT/GET dispatcher executes explicit
+> `Task` steps and does not switch coroutine stacks. The coroutine code remains
+> a separate prototype and a possible mechanism for future external I/O waits.
+
 ## Контекст
 Для реализации высоконагруженного движка хранения требуется легковесная многозадачность («зеленые потоки» / корутины), чтобы дисковые операции ввода-вывода не блокировали системные потоки ОС. Стандартные функции Си `setjmp`/`longjmp` не позволяют выделять изолированные стеки для параллельных подзадач, а использование тяжелых системных потоков (`pthread`) неэффективно с точки зрения ТМО (Теории массового обслуживания) из-за накладных расходов на контекст-свитч ядра.
 

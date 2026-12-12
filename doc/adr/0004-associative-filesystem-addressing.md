@@ -3,6 +3,10 @@
 * Status: Accepted
 * Date: 2026-08-29
 
+> **Implementation note (2026-12-12):** this ADR defines the accepted semantic
+> direction. The current prototype resolves files by filename hash; predicates,
+> saved queries and associative indexes are not implemented.
+
 ## Context
 
 Традиционная файловая система предоставляет пользователю преимущественно иерархическую модель адресации:

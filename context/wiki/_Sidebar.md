@@ -1,23 +1,21 @@
-## DSS Engine
+[[Home]]
 
-[[Русский|Home]] · [[English|Home-EN]]
+**English — [[Contents|Home-EN]]**
 
-### Architecture
+- [[Architecture]]
+- [[Storage Model|Storage-Model]]
+- [[Execution Model|Execution-Model]]
+- [[Associative Addressing|Associative-Addressing]]
+- [[Engineering Decisions|Engineering-Decisions]]
+- [[Research]]
+- [[Rabin CDC|Rabin-CDC]]
 
-- [[RU|Architecture-RU]] · [[EN|Architecture-EN]]
-- [[Storage Engine|storage-architecture]]
-- [[Associative Filesystem|Associative-Filesystem]]
-- [[File Table and Block Mapping|DSS-File-Table-and-Associative-Layer]]
-- [[Hybrid Cooperative Execution|DSS-Hybrid-Cooperative-Execution-ADR]]
+**Русский — [[Оглавление|Home-RU]]**
 
-### Research
-
-- [[RU|Research-RU]] · [[EN|Research-EN]]
-
-### Engineering Decisions
-
-- [[RU|Engineering-Decisions-RU]] · [[EN|Engineering-Decisions-EN]]
-
-### Reference
-
-- [[RU|Reference-RU]] · [[EN|Reference-EN]]
+- [[Архитектура|Architecture-RU]]
+- [[Storage Model|Storage-Model-RU]]
+- [[Execution Model|Execution-Model-RU]]
+- [[Associative Addressing|Associative-Addressing-RU]]
+- [[Инженерные решения|Engineering-Decisions-RU]]
+- [[Исследования|Research-RU]]
+- [[Rabin CDC|Rabin-CDC-RU]]

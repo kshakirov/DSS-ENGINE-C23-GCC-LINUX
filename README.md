@@ -1,24 +1,47 @@
-# DSS-ENGINE-C23-GCC-LINUX
+# DSS Engine
 
-**Deterministic Stochastic Storage Engine** — формально верифицируемый высокопроизводительный асинхронный NoSQL-движок хранения данных с дедупликацией на базе стохастического планирования.
+> **Experimental content-addressed storage engine**
+> C23 / GCC 16 / Linux x86-64.
 
-## 🚀 Философия и Подход
-Проект разрабатывается по методологии **Design by Specification** (Академическое проектирование). Математическая модель (Теория массового обслуживания, кольца многочленов Галуа, теория информации) первична. Код на Си — её строгое физическое воплощение.
+DSS investigates how logical files, deduplicated physical blocks, cooperative
+execution and content-defined chunking can be expressed as one storage model.
+It is a research prototype, not a production-ready NoSQL database or filesystem.
 
-## 🛠 Технологический стек
-* **Язык:** Pure C23 (использование `_BitInt`, `typeof_unqual`, нативных логических типов).
-* **Компилятор:** GCC 15+ (расширения `__attribute__((cleanup))`, интрузивные списки, векторизация SIMD).
-* **ОС:** Linux (прямой асинхронный ввод-вывод через `io_uring`, `O_DIRECT`, `mmap`).
-* **Архитектура ЦП:** System V AMD64 ABI (низкоуровневый ручной контроль фрейма стека).
+## Computer Science Passport
 
-## 📐 Математический фундамент
-1. **Рантайм:** Моделирование планировщика как СМО (Системы массового обслуживания) типа M/M/1 и M/M/c для минимизации Latency Tail под нагрузкой.
-2. **Дедупликация:**Content-Defined Chunking (CDC) на базе Rabin Fingerprints (вычисления в полях Галуа $GF(2)$) для оптимального разбиения потока данных на чанки.
-3. **Память:** Индексация дубликатов через вероятностные структуры (Bloom Filter / Cuckoo Filter) с расчетом энтропии и минимизацией ложноположительных срабатываний ($P_{fp}$).
+- **Storage Model**: logical files as ordered references to in-memory physical blocks; persistence is not implemented.
+- **Execution Model**: explicit `Task` states and cooperative one-step execution; stackful coroutines exist as a separate prototype.
+- **Scheduling**: a single-threaded dispatcher scans registered tasks until no task remains ready; queueing-theory policies are research, not implementation.
+- **Deduplication**: XXH64-based lookup in flat parallel arrays; collision confirmation and persistent block identity remain open.
+- **Content-Defined Chunking**: Rabin fingerprint experiment with a 48-byte rolling window; integration into PUT/GET is in progress.
+- **Algebraic Foundation**: polynomial arithmetic over `GF(2)`, compared through incremental `uint64_t` and GCC `_BitInt(386)` implementations.
+- **Associative Addressing**: an accepted semantic direction; query-based object addressing is not implemented yet.
+- **Physical Implementation**: C23, GCC 16, Linux and x86-64; GCC and ABI-specific experiments are intentional.
 
-## 🗂 Архитектурный конвейер (Ментальная цепочка)
-Каждый запрос проходит 4 изолированных слоя:
-1. `facade_put` — Входной API, формирует сырые данные команды (`CmdData`).
-2. `create_coroutine` — Выделение физического изолированного стека (`mmap`) и подготовка фрейма.
-3. `create_task` — Создание паспорта задачи (метаданные, статус СМО, интрузивный узел) для Диспетчера.
-4. `dispatcher_run_loop` — Сердце планировщика, управление очередями исполнения и асинхронным дисковым И/О.
+## Current vertical
+
+```text
+Facade
+  -> Dispatcher / explicit Task state
+  -> File Table / ordered HashIndex[]
+  -> Storage / XXH64 -> block address
+```
+
+The fixed-size PUT/GET path is a working experimental vertical. The current
+development baseline is transitioning from 512-byte blocks to variable Rabin
+chunks; that integration is not complete.
+
+## Build the focused experiments
+
+```bash
+make test_storage
+make test_rabin
+./test/storage/test_insert_find
+./test/rabin/test_rabin
+```
+
+## Documentation
+
+- [Project Wiki](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/wiki)
+- [Engineering decisions](doc/adr/README.md)
+- [Issues](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/issues)
