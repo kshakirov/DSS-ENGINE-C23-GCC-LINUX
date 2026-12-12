@@ -162,7 +162,7 @@ int main(void){
   fseek(file, 0, SEEK_END);
   size_t size = ftell(file);
   rewind(file);
-  char* read_test_data = malloc(size);
+   uint8_t* read_test_data = malloc(size);
   if(!read_test_data){
     fclose(file);
     exit(1);
@@ -178,7 +178,7 @@ int main(void){
   size_t remaining = 0;
   while (offset <  size){
     remaining = size - offset;
-    size_t r = rabin_chunk_size(read_test_data, offset, remaining);
+    size_t r = rabin_chunk_size(&read_test_data[offset], remaining);
     printf("r is %lu, size is %lu read_bytes = %lu \n", r, size, read_bytes);
     if (r < size){
       

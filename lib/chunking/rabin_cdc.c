@@ -133,7 +133,10 @@ uint64_t rabin_window_slide_with_table( const uint8_t* content, int content_leng
 }
 
 
-size_t rabin_chunk_size(const char* content, const size_t offset, const size_t remaining ){
+size_t rabin_chunk_size(const uint8_t* content, const size_t  size ){
+  if(size <  48){
+    return size;
+  }
   uint64_t remainder = 0;
   unsigned _BitInt(386) initial_window_polynomial = 0;
   for(size_t i = 0; i < RABIN_WINDOW_SIZE; i++){
@@ -142,25 +145,25 @@ size_t rabin_chunk_size(const char* content, const size_t offset, const size_t r
   }
   remainder = big_polinom_division(initial_window_polynomial);
   
-  for (int i=offset;i < remaining - RABIN_WINDOW_SIZE ; i++){
+  for (size_t i=0;i < size - RABIN_WINDOW_SIZE ; i++){
     uint8_t min_byte = content[i + RABIN_WINDOW_SIZE];
     uint8_t max_byte = content[i];
     //    uint64_t   max_byte_share = big_polinom_division((unsigned _BitInt(386)) max_byte << 376);
     uint64_t   max_byte_share = remainders_table[max_byte];
     remainder ^= max_byte_share;
     remainder = poly_division_remainder(remainder << 8 ^ min_byte); 
-    if(i >= MIN_CHUNK_SIZE && i < MAX_CHUNK_SIZE){
+    if(i + 49 >= MIN_CHUNK_SIZE && i + 49 < MAX_CHUNK_SIZE){
       if((remainder & ((1ULL << 19) - 1)) == 0){
-	return (size_t) i;
+	return (size_t) i + 49;
       }
-    }else if(i >= MAX_CHUNK_SIZE){
+    }else if(i + 49 >= MAX_CHUNK_SIZE){
       return MAX_CHUNK_SIZE;
     }
 
     
   }
 
-  return remaining;
+  return size;
 }
 
   
