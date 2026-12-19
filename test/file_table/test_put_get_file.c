@@ -12,7 +12,7 @@ int main(void){
   printf("Testing PUT -> GET file tract ...\n");
 
   const char* filename = "file to save";
-  char content[CONTENT_SIZE];
+  uint8_t content[CONTENT_SIZE];
   for(size_t i = 0; i < CONTENT_SIZE; i++){
     content[i] = (char)(i % 251);
   }

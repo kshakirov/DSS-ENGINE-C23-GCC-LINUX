@@ -1,3 +1,3 @@
 
-CmdData* put(const char* , const char* , const size_t );
+CmdData* put(const char* , const uint8_t* , const size_t );
 CmdData* get(const char* );

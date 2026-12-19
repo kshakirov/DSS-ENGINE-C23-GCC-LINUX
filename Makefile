@@ -28,7 +28,7 @@ test_storage:
 	$(GCC) test/storage/test_insert_find.c lib/storage/storage.c  -o test/storage/test_insert_find		$(GCCFLAGS) $(LDLIBS)
 
 test_filetable:
-	$(GCC) lib/facade/facade.c lib/dispatch/dispatcher.c lib/storage/storage.c test/file_table/test_put_get_file.c  lib/file_table/file_table.c  -o test/file_table/test_put_get_file		$(GCCFLAGS) $(LDLIBS)
+	$(GCC) lib/facade/facade.c lib/dispatch/dispatcher.c lib/storage/storage.c lib/chunking/rabin_cdc.c test/file_table/test_put_get_file.c  lib/file_table/file_table.c  -o test/file_table/test_put_get_file		$(GCCFLAGS) $(LDLIBS)
 	$(GCC) test/file_table/test_get_file.c  lib/file_table/file_table.c  -o test/file_table/test_get_file		$(GCCFLAGS) $(LDLIBS)
 test_coroutine:
 	$(GCC) -c lib/coroutine/fiber_switch.S -o test/coroutine/fiber_switch.o $(GCCFLAGS) $(LDLIBS)	

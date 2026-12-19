@@ -1,6 +1,7 @@
 #include "../../bin/all.h"
 #include "../../lib/storage/storage.h"
 #include "../../lib/file_table/file_table.h"
+#include "../../lib/chunking/rabin_cdc.h"
 #include "../../debug.h"
 #include <string.h>
 
@@ -46,7 +47,8 @@ void execute_put_step(Task* task){
   if(task->bytes_processed < task->cmdData->content_size){
     size_t offset = task->bytes_processed;
     size_t remaining = task->cmdData->content_size - offset;
-    size_t current_size = remaining > CHUNK_SIZE ? CHUNK_SIZE : remaining;
+    size_t current_size = rabin_chunk_size(task->cmdData->content + offset, remaining);
+    //size_t current_size = remaining > CHUNK_SIZE ? CHUNK_SIZE : remaining;
 
     DEBUG_LOG("Current offset is %lu, current_size is %lu, content size is %lu\n", offset, current_size, task->cmdData->content_size);
     HashIndex b_idx = process_file(task->cmdData->filename, task->cmdData->content + offset, current_size);
@@ -55,7 +57,17 @@ void execute_put_step(Task* task){
       DEBUG_LOG("Failed to create HashIndex for file %s\n", task->cmdData->filename);
       return;
     }
-
+    if(task->block_capacity <= task->block_count){
+      HashIndex* temp =  realloc(task->block_indices, sizeof(HashIndex) * (task->block_capacity + 1));
+      if (temp == nullptr){
+	DEBUG_LOG("Can't reallocate the memory, exiting \n");
+	exit(1);
+      }else{
+	task->block_indices = temp;
+	task->block_capacity += 1;
+      }
+      
+    }
     task->block_indices[task->block_count] = b_idx;
     task->block_count += 1;
     task->bytes_processed += current_size;

@@ -1,6 +1,7 @@
 #pragma once
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include "../lib/storage/storage.h"
 
 #define TASK_QUEUE_CAPACITY 100
@@ -16,7 +17,7 @@ typedef  enum{
 
 typedef struct CmdData {
   int id;
-  const char* content;
+  const uint8_t* content;
   const char* filename;
   size_t content_size;
   CMD_TYPE type;
