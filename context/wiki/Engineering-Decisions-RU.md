@@ -11,6 +11,7 @@ ADR не доказывает, что механизм интегрирован 
 - [ADR 0002 — Lifecycle через GCC cleanup](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0002-lifecycle-management-raii.md): принятое направление; не интегрировано.
 - [ADR 0003 — Плоские параллельные массивы](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0003-storage-flat-parallel-arrays-and-encapsulation.md): реализовано как ограниченный прототип в памяти.
 - [ADR 0004 — Ассоциативная адресация](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0004-associative-filesystem-addressing.md): семантическое направление принято; слой запросов не реализован.
+- [ADR 0005 — Самоописывающийся блок storage](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0005-storage-block-self-describing-layout.md): реализован через flexible array member; сериализация на диск определяется отдельно.
 
 [[Hybrid Cooperative Execution|DSS-Hybrid-Cooperative-Execution-ADR]] остаётся
 исследовательским предложением. Ему не присвоен номер ADR, и оно не включено в

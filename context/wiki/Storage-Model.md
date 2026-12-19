@@ -23,14 +23,14 @@ blockHashTable[i] <-> blockAddressTable[i]
 ```
 
 The first stores XXH64 values and the second stores heap addresses. Lookup is
-linear. A new block is copied into separately allocated memory. A repeated hash
-reuses the existing index.
+linear. Each address points to one allocation containing a `size_t` length and
+the payload in a C flexible array member. A repeated hash reuses the existing
+index. The hash covers payload bytes only.
 
 Current limitations:
 
 - memory only; no disk layout or recovery;
 - capacity fixed at 10,000 entries;
-- no stored block length;
 - no length and byte comparison after a hash match;
 - no storage-wide destruction path;
 - a full table has no complete error result.
@@ -42,8 +42,13 @@ obtains a `HashIndex` from storage and appends it to task state. After all block
 the sequence is transferred to the file table. GET borrows the sequence, requests
 each block from storage and copies it into the result buffer.
 
-Variable Rabin chunks require actual block lengths and dynamic index capacity.
-That integration is tracked in [#9](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/issues/9).
+GET reads each block's stored length and copies exactly that payload size.
+Variable Rabin chunks still require dynamic file-index capacity and complete
+PUT/GET integration. That work is tracked in
+[#9](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/issues/9).
+
+The in-memory FAM structure is not a serialized disk format; disk field widths,
+byte order, padding and versioning remain separate design work.
 
 [[Architecture]] · [[Rabin CDC|Rabin-CDC]]
 

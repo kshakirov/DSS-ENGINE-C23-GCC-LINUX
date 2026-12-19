@@ -8,13 +8,6 @@
 typedef uint64_t BlockHash;
 
 
-typedef struct  {
-    size_t size;
-    uint8_t content[];
-}BlockAddress;
-
-//typedef void *BlockAddress;
-
 static size_t stored_blocks;
 
 #define  CAPACITY 10000
@@ -25,7 +18,7 @@ static BlockHash blockHashTable[CAPACITY];
 static BlockAddress* blockAddressTable[CAPACITY];
 
 
-void const *get_block(HashIndex idx){
+const BlockAddress* get_block(HashIndex idx){
   return  blockAddressTable[idx];
 }
 
@@ -73,8 +66,8 @@ HashIndex process_file(const char* filename, const uint8_t* content, size_t size
 	DEBUG_LOG("Can't allocate the memory ");
 	exit(1);
       }
-      memcpy(address->content, content, size);
       address->size =size;
+      memcpy(address->content, content, size);
       sync_index_block_table(idx, address);
       DEBUG_LOG("Synced  BlockAddress Table \n");
       

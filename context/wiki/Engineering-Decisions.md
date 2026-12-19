@@ -12,6 +12,7 @@ Repository decision index: [doc/adr/README.md](https://github.com/kshakirov/DSS-
 - [ADR 0002 — Lifecycle management with GCC cleanup](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0002-lifecycle-management-raii.md): accepted direction; not integrated.
 - [ADR 0003 — Flat parallel arrays](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0003-storage-flat-parallel-arrays-and-encapsulation.md): implemented as a limited in-memory prototype.
 - [ADR 0004 — Associative addressing](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0004-associative-filesystem-addressing.md): accepted semantic direction; not implemented as a query layer.
+- [ADR 0005 — Self-describing in-memory storage blocks](https://github.com/kshakirov/DSS-ENGINE-C23-GCC-LINUX/blob/dev-1/doc/adr/0005-storage-block-self-describing-layout.md): implemented with a flexible array member; disk serialization remains separate work.
 
 [[Hybrid Cooperative Execution|DSS-Hybrid-Cooperative-Execution-ADR]] remains a
 proposal under research. It is not assigned an ADR number and is not listed as

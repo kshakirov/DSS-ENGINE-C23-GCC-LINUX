@@ -3,8 +3,12 @@
 #include <stddef.h>
 
 typedef int32_t HashIndex;
+typedef struct  {
+    size_t size;
+    uint8_t content[];
+}BlockAddress;
 
 HashIndex process_file(const char*, const uint8_t*, size_t size);
 
-void const *get_block(HashIndex idx);
+const BlockAddress *get_block(HashIndex idx);
 

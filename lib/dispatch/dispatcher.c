@@ -120,15 +120,14 @@ void execute_get_step(Task* task){
 
   if(task->current_block < task->source_block_count){
     HashIndex block_index = task->source_block_indices[task->current_block];
-    void const* block_bytes = get_block(block_index);
+    const BlockAddress* block_bytes = get_block(block_index);
     if(block_bytes == nullptr){
       task->status = TASK_FAILED;
       return;
     }
 
-    size_t remaining = task->cmdData->result_size - task->bytes_processed;
-    size_t current_size = remaining > CHUNK_SIZE ? CHUNK_SIZE : remaining;
-    memcpy(task->cmdData->result + task->bytes_processed, block_bytes, current_size);
+    size_t current_size = block_bytes->size;
+    memcpy(task->cmdData->result + task->bytes_processed, block_bytes->content, current_size);
     task->bytes_processed += current_size;
     task->current_block += 1;
 
